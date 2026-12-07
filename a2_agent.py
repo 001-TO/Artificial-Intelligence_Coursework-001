@@ -162,11 +162,11 @@ class Agent:
         root = _Node(cells)
         for _ in range(self.iterations):
             node = root
-            # 1. Selection: follow the child with the best UCT score
+            # 1. Selection: 
             while not node.untried and node.children:
                 node = max(node.children, key=lambda ch: ch.wins / ch.visits +
                            self.c * math.sqrt(math.log(node.visits) / ch.visits))
-            # 2. Expansion: add one new child
+            # 2. Expansion: 
             if node.untried:
                 i, g = node.untried.pop(random.randrange(len(node.untried)))
                 d = node.diff + (g if node.agent_to_move else -g)
@@ -174,9 +174,9 @@ class Agent:
                 child.move = i
                 node.children.append(child)
                 node = child
-            # 3. Simulation: random playout to the end of the game
+            # 3. Simulation: 
             result = self._playout(node)
-            # 4. Back-propagation: credit each node from its mover's viewpoint
+            # 4. Back-propagation: 
             while node.parent:
                 node.visits += 1
                 node.wins += result if node.parent.agent_to_move else 1 - result
