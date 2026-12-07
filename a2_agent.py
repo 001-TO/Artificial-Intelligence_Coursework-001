@@ -85,7 +85,7 @@ class _Node:
 class Agent:
     """Hinger-playing agent. Variables: name (str), modes (list of str)."""
 
-    # 2.1 initialiser
+    # initialiser
     def __init__(self, name=NAME):
         self.name = name
         self.modes = ["minimax", "alphabeta", "mcts"]
@@ -95,11 +95,11 @@ class Agent:
         self.nodes = 0                                # positions visited (stats)
         self.last_value = None
 
-    # 2.2 str method
+    # str method
     def __str__(self):
         return "Agent '{}' (modes: {})".format(self.name, ", ".join(self.modes))
 
-    # 2.3 next_move
+    # next_move
     def next_move(self, state, mode=DEFAULT_MODE):
         """Return the chosen move as a letter 'A'..'Y', or None if no counters are left."""
         if mode not in self.modes:
@@ -114,7 +114,7 @@ class Agent:
             i, self.last_value = self._root_search(cells, mode)
         return chr(ord("A") + i)
 
-    # 2.4 supporting methods ------------------------------------------------
+    # supporting methods
     def _root_search(self, cells, mode):
         """Score every first move with minimax/alpha-beta; return (best index, value).
         Value = (our points - opponent points) over the moves searched."""
@@ -201,7 +201,7 @@ class Agent:
         return 1.0 if diff > 0 else (0.5 if diff == 0 else 0.0)
 
 
-# 2.5 tester - runs when the file is executed directly, not when imported
+# tester
 def _state(grid):
     """Use the group's State class if a1_state.py exists, else a stand-in."""
     try:
@@ -223,7 +223,7 @@ def tester():
     agent = Agent()
     print(agent)
 
-    # Scoring must match the worked example in the brief
+    
     assert dict(moves(flat(s1)))[24] == -2                # 'Y': bonus 0, cost 2
     assert dict(moves(flat(s2)))[12] == 97                # 'M': hinger +100, cost 3
     assert (regions(flat(s1)), regions(flat(s2)),
