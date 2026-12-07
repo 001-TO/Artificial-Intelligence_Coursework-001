@@ -12,7 +12,7 @@ Includes a State class for Task 1
 import string
  
 LETTERS = string.ascii_uppercase  # up to 26 cells
- 
+HINGER_BONUS = 100
  
 class State:
     """A Hinger game state. `grid[r][c]` = number of counters in that cell."""
