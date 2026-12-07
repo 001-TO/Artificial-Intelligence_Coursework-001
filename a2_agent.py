@@ -21,7 +21,6 @@ NAME = "B24"
 DEFAULT_MODE = "alphabeta"  
 
 # Board = flat tuple of 25 counter counts, index = row * 5 + col (0='A', 24='Y').
-# NEIGH[i] = indices of the cells adjacent to cell i (horizontal/vertical/diagonal).
 NEIGH = tuple(
     tuple(r2 * N + c2
           for r2 in range(max(0, r - 1), min(N, r + 2))
