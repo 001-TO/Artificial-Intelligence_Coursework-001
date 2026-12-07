@@ -215,7 +215,7 @@ def _state(grid):
 
 def tester():
     s1 = [[1, 1, 0, 0, 1], [1, 1, 0, 0, 0], [0, 0, 1, 1, 1],
-          [0, 0, 0, 1, 1], [0, 0, 0, 0, 1]]              # State s1, Figure 1.1
+          [0, 0, 0, 1, 1], [0, 0, 0, 0, 1]]              
     s2 = [row[:] for row in s1]
     s2[4][4] = 0                                          # after Alice's move 'Y'
     flat = lambda g: tuple(v for row in g for v in row)
